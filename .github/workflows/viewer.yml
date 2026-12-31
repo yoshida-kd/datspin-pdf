@@ -1,0 +1,18 @@
+name: viewer
+# The extension of the newest release -> the VS Code Marketplace, the very file that is there. Started by hand after a release.
+# Trusted publishing: no token is kept anywhere. Once, at marketplace.visualstudio.com/manage/publishers/yoshida-kd, Trusted Publishing:
+# GitHub Actions, repository yoshida-kd/datspin-pdf, workflow viewer.yml.
+on: workflow_dispatch
+permissions: { contents: read, id-token: write }
+jobs:
+  publish:
+    if: github.repository == 'yoshida-kd/datspin-pdf'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - run: |
+          curl -fsSLO https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-viewer.vsix
+          curl -fsSLO https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/SHA256SUMS
+          sha256sum -c --ignore-missing --strict SHA256SUMS
+          npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath datspin-pdf-viewer.vsix
