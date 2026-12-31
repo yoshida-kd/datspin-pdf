@@ -318,3 +318,6 @@ footer .colophon { margin: 28px 0 0; }
 .features.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 @media (max-width: 760px) { .front { padding-top: 44px; } .shot { margin-top: 30px; border-radius: 8px; } .row, .row:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 0; } .row:nth-child(even) .say { order: 0; } }
 .others { display: block; margin-top: 8px; }
+/* long names of files do not push the page out; large enough for a finger */
+:not(pre) > code { overflow-wrap: anywhere; }
+@media (max-width: 860px) { .top nav a, .others a { padding-block: 6px; } .top nav .icon { padding: 9px; margin: -9px 0; } .top nav .lang { padding: 5px 9px; } }
