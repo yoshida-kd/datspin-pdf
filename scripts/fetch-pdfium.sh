@@ -3,7 +3,8 @@
 # third_party/pdfium/. Downloaded once into ~/.cache/datspin-pdf and checked against the SHA-256 written here.
 set -euo pipefail
 cd "$(dirname "$0")/.."; V=8230 C=${XDG_CACHE_HOME:-$HOME/.cache}/datspin-pdf; mkdir -p "$C" third_party/pdfium
-command -v sha256sum >/dev/null || sha256sum() { shasum -a 256 "$@"; }
+# macOS has a sha256sum that does otherwise
+[ "$(uname)" != Darwin ] || sha256sum() { shasum -a 256 "$@"; }
 get() {
   local f=$C/pdfium-$1-x64-$V.tgz
   echo "$2  $f" | sha256sum -c --status 2>/dev/null || { curl -fL --retry 3 -o "$f" "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/$V/pdfium-$1-x64.tgz"; echo "$2  $f" | sha256sum -c; }

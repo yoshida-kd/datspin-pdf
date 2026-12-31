@@ -389,7 +389,7 @@ mod tests {
             let f = f.unwrap().path();
             let name = f.file_name().unwrap().to_string_lossy().into_owned();
             if ["lang.rs", "area.rs", "notes.rs"].contains(&name.as_str()) { continue; }
-            let s = std::fs::read_to_string(&f).unwrap();
+            let s = std::fs::read_to_string(&f).unwrap().replace("\r\n", "\n");
             for l in s.split("#[cfg(test)]\nmod tests").next().unwrap().lines().filter(|l| !l.trim_start().starts_with("//")) {
                 let mut p = l.split('"');
                 let mut before = p.next().unwrap().to_string();

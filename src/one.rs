@@ -50,7 +50,15 @@ mod way {
     use windows_sys::Win32::UI::WindowsAndMessaging::AllowSetForegroundWindow;
     fn path(n: &str) -> String { format!(r"\\.\pipe\datspin-pdf-{n}") }
     pub fn give(n: &str, b: &[u8]) -> bool {
-        let Ok(f) = std::fs::OpenOptions::new().read(true).write(true).open(path(n)) else { return false };
+        // busy (231): it is just taking another file, as when several are opened at once
+        let until = std::time::Instant::now() + std::time::Duration::from_millis(400);
+        let f = loop {
+            match std::fs::OpenOptions::new().read(true).write(true).open(path(n)) {
+                Ok(f) => break f,
+                Err(e) if e.raw_os_error() == Some(231) && std::time::Instant::now() < until => std::thread::sleep(std::time::Duration::from_millis(4)),
+                Err(_) => return false,
+            }
+        };
         // the person started this program: only it may let the other window come to the front
         // SAFETY: the pipe is open
         unsafe { let mut id = 0; if GetNamedPipeServerProcessId(f.as_raw_handle() as HANDLE, &mut id) != 0 { AllowSetForegroundWindow(id); } }
