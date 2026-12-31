@@ -294,3 +294,5 @@ footer .colophon { margin: 28px 0 0; }
 .version { color: var(--muted); font-size: 15px; font-weight: 400; margin-left: 10px; }
 @media (max-width: 600px) { .get td, .get td:first-child { display: block; width: auto; border: 0; padding: 0 0 4px; } .get td:first-child { border-top: 1px solid var(--line); padding-top: 12px; } .get tr:first-child td { border-top: 0; } }
 [hidden] { display: none !important; }
+.get-note { margin: 12px 0 0; max-width: 46em; color: var(--muted); font-size: 15px; }
+.get-note:empty { display: none; }

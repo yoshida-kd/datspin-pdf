@@ -40,9 +40,10 @@ document.addEventListener('click', function (e) { try { var a = e.target.closest
     <p class="tagline">読んで書ける、速い PDF アプリ</p>
     <p class="lead">読む、書き込む、直す、墨消しする、発表する。ファイルは外へ送りません。</p>
     <div class="actions">
-      <a class="button primary" href="#download">ダウンロード</a>
+      <a class="button primary" id="get" href="#download">ダウンロード</a>
       <a class="button secondary" href="guide/">手引き</a>
     </div>
+    <p class="get-note" id="get-note"></p>
     <figure class="figure" style="margin-top:36px">
       <img src="../images/window-ja.png" width="1280" height="860" alt="蛍光ペンと丸囲みのあるページと、その隣のコメント">
     </figure>
@@ -53,9 +54,9 @@ document.addEventListener('click', function (e) { try { var a = e.target.closest
   <div class="wrap">
     <h2>ダウンロード <span class="version">0.0.0 ・ 無料、オープンソース</span></h2>
     <table class="get">
-      <tr><td>Windows 10・11</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-setup.exe"><strong>datspin-pdf-setup.exe</strong></a><p>署名の無いファイルなので、発行元が分からないという警告が出ることがあります。「詳細情報」から「実行」を選ぶと入れられます。</p></td></tr>
-      <tr><td>Ubuntu 24.04 以降</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-amd64.deb"><strong>datspin-pdf-amd64.deb</strong></a><p>ファイルのあるフォルダーで <code>sudo apt install ./datspin-pdf-amd64.deb</code></p></td></tr>
-      <tr><td>macOS 13 以降</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-mac.zip"><strong>datspin-pdf-mac.zip</strong></a>（試験版）<p>まだ Apple に登録していないアプリなので、はじめは止められます。一度開いてから、「システム設定」の「プライバシーとセキュリティ」で「このまま開く」を選んでください。</p></td></tr>
+      <tr id="get-windows"><td>Windows 10・11</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-setup.exe"><strong>datspin-pdf-setup.exe</strong></a><p>署名の無いファイルなので、発行元が分からないという警告が出ることがあります。「詳細情報」から「実行」を選ぶと入れられます。</p></td></tr>
+      <tr id="get-linux"><td>Ubuntu 24.04 以降</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-amd64.deb"><strong>datspin-pdf-amd64.deb</strong></a><p>ファイルのあるフォルダーで <code>sudo apt install ./datspin-pdf-amd64.deb</code></p></td></tr>
+      <tr id="get-macos"><td>macOS 13 以降</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-mac.zip"><strong>datspin-pdf-mac.zip</strong></a>（試験版）<p>まだ Apple に登録していないアプリなので、はじめは止められます。一度開いてから、「システム設定」の「プライバシーとセキュリティ」で「このまま開く」を選んでください。</p></td></tr>
       <tr><td>VS Code</td><td><a href="https://marketplace.visualstudio.com/items?itemName=yoshida-kd.datspin-pdf-viewer"><strong>Datspin PDF Viewer</strong></a><p>VS Code で PDF を見るだけの拡張機能です。</p></td></tr>
     </table>
     <p style="margin-top:14px">スキャンしたページの文字を検索・選択できるようにするには、Datspin PDF OCR（印刷された日本語用）も入れてください: <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-setup.exe">Windows</a>、<a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-amd64.deb">Ubuntu</a>（各 140 MB）。</p>
@@ -132,5 +133,6 @@ document.addEventListener('click', function (e) { try { var a = e.target.closest
   </div>
 </footer>
 
+<script src="../os.js"></script>
 </body>
 </html>

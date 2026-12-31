@@ -47,9 +47,10 @@
     <p class="tagline">A fast PDF app for reading and writing</p>
     <p class="lead">Read, mark, edit, black out and present. Nothing leaves your machine.</p>
     <div class="actions">
-      <a class="button primary" href="#download">Download</a>
+      <a class="button primary" id="get" href="#download">Download</a>
       <a class="button secondary" href="guide/">Guide</a>
     </div>
+    <p class="get-note" id="get-note"></p>
     <figure class="figure" style="margin-top:36px">
       <img src="images/window-en.png" width="1280" height="860" alt="A page with a highlight and a circle, and a comment beside it">
     </figure>
@@ -60,9 +61,9 @@
   <div class="wrap">
     <h2>Download <span class="version">0.0.0 · free, open source</span></h2>
     <table class="get">
-      <tr><td>Windows 10, 11</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-setup.exe"><strong>datspin-pdf-setup.exe</strong></a><p>Windows may say that it does not know the publisher, since the file is not signed: “More info”, then “Run anyway”.</p></td></tr>
-      <tr><td>Ubuntu 24.04 –</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-amd64.deb"><strong>datspin-pdf-amd64.deb</strong></a><p>In the folder it is in: <code>sudo apt install ./datspin-pdf-amd64.deb</code></p></td></tr>
-      <tr><td>macOS 13 –</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-mac.zip"><strong>datspin-pdf-mac.zip</strong></a> (a trial)<p>macOS stops it the first time, since the app is not yet known to Apple: open it once, then System Settings, Privacy &amp; Security, “Open Anyway”.</p></td></tr>
+      <tr id="get-windows"><td>Windows 10, 11</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-setup.exe"><strong>datspin-pdf-setup.exe</strong></a><p>Windows may say that it does not know the publisher, since the file is not signed: “More info”, then “Run anyway”.</p></td></tr>
+      <tr id="get-linux"><td>Ubuntu 24.04 –</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-amd64.deb"><strong>datspin-pdf-amd64.deb</strong></a><p>In the folder it is in: <code>sudo apt install ./datspin-pdf-amd64.deb</code></p></td></tr>
+      <tr id="get-macos"><td>macOS 13 –</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-mac.zip"><strong>datspin-pdf-mac.zip</strong></a> (a trial)<p>macOS stops it the first time, since the app is not yet known to Apple: open it once, then System Settings, Privacy &amp; Security, “Open Anyway”.</p></td></tr>
       <tr><td>VS Code</td><td><a href="https://marketplace.visualstudio.com/items?itemName=yoshida-kd.datspin-pdf-viewer"><strong>Datspin PDF Viewer</strong></a><p>Shows PDFs in VS Code, and nothing else.</p></td></tr>
     </table>
     <p style="margin-top:14px">To find and select the words of scanned pages (printed Japanese), add Datspin PDF OCR: <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-setup.exe">Windows</a>, <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-amd64.deb">Ubuntu</a> (140 MB each).</p>
@@ -139,5 +140,6 @@
   </div>
 </footer>
 
+<script src="os.js"></script>
 </body>
 </html>
