@@ -571,7 +571,8 @@ mod tests {
             let (p, q) = (Doc::of_bytes(&api, b).unwrap().draw(0, 600, 600, &[]).unwrap(), doc.draw(0, 600, 600, &[]).unwrap());
             let near = |i: usize| { let (x, y) = ((i % 600) as f32 / 600., (i / 600) as f32 / 600.); spots.iter().any(|s| x > s.1[0] - 0.01 && x < s.1[2] + 0.01 && y > s.1[1] - 0.01 && y < s.1[3] + 0.01) };
             let odd = (0..360_000).filter(|i| !near(*i) && [16, 8, 0].iter().any(|s| (p.px[*i] >> s & 255).abs_diff(q.px[*i] >> s & 255) > 100)).count();
-            assert!(odd < 200, "{turn} {odd}");
+            println!("{turn}: {odd} dots are otherwise");
+            assert!(odd < if cfg!(target_os = "macos") { 400 } else { 200 }, "{turn} {odd}");      // the letters are not in the file: a Mac has others
             assert_eq!(doc.text(0).notes.len(), 1, "{turn}");
             drop(doc);
             // once more on the page made here: its letters are still known
