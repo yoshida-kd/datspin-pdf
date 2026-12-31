@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datspin PDF</title>
 <meta name="description" content="The latest version of Datspin PDF">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body><main>
-<h1><img src="icon.svg" alt="">Datspin PDF</h1>
-<p class="lead" id="say">0.0.0</p>
-<p id="how"></p>
-<p><a class="get" id="get" href="index.html#download">Download</a></p>
-<p><a id="new" href="https://github.com/yoshida-kd/datspin-pdf/releases">Changes</a></p>
+<body>
+<header class="top"><div class="wrap"><a class="brand" id="home" href="./"><img src="icon-small.svg" width="28" height="28" alt=""> Datspin PDF</a></div></header>
+<main><div class="hero"><div class="wrap">
+<h1 id="say" style="font-size:clamp(24px,4vw,34px);letter-spacing:0;line-height:1.35">0.0.0</h1>
+<p class="lead" id="how"></p>
+<div class="actions"><a class="button primary" id="get" href="./#download">Download</a> <a class="button secondary" id="new" href="https://github.com/yoshida-kd/datspin-pdf/releases">Changes</a></div>
 <script>
 // Opened by the app as update.html#1.0.0-windows-ja. What stands behind the # stays in this browser.
 const last = "0.0.0", d = "https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/";
@@ -26,8 +26,8 @@ document.documentElement.lang = t("ja", "en");
 id("say").textContent = !known ? t("最新の版は " + last + " です。", "The latest version is " + last + ".") : old ? t("新しい版 " + last + " があります（お使いの版は " + have + "）。", "Version " + last + " is out (you have " + have + ").") : t("お使いの " + have + " は最新です。", "You have the latest version, " + have + ".");
 id("how").textContent = !old ? "" : os === "store" ? t("Microsoft Store の版は、Store が自動で新しくします。すぐに入れるには、Store の「ライブラリ」から更新してください。", "Microsoft Store brings it by itself. To have it now: Library in the Store app.") : os === "macos" ? t("ダウンロードして、「アプリケーション」の中のものと入れ替えてください。設定と書き込みは残ります。", "Download it and put it in Applications in place of the old one. Settings and marks stay.") : t("ダウンロードして、そのまま上から入れてください。設定と書き込みは残ります。", "Download it and install it over the old one. Settings and marks stay.");
 id("get").textContent = t("ダウンロード", "Download"); id("new").textContent = t("変わったところ", "What has changed");
-id("get").href = file ? d + file : t("ja.html", "index.html") + "#download"; id("get").parentElement.hidden = !old || os === "store";
+id("get").href = file ? d + file : t("ja/", "./") + "#download"; id("get").hidden = !old || os === "store"; id("home").href = t("ja/", "./");
 </script>
 
-</main></body>
+</div></div></main></body>
 </html>

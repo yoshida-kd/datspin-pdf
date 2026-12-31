@@ -2,7 +2,7 @@
 
 **速い PDF アプリです。読む、書き込む、直す、墨消しする、発表する。ファイルは外へ送りません。**
 
-[English](README.md) · ダウンロード: [yoshida-kd.github.io/datspin-pdf](https://yoshida-kd.github.io/datspin-pdf/ja.html)
+[English](README.md) · ダウンロード: [yoshida-kd.github.io/datspin-pdf](https://yoshida-kd.github.io/datspin-pdf/ja/)
 
 ![書き込みとコメントのあるページ](site/images/window-ja.png)
 
