@@ -12,6 +12,7 @@ public static class U {
   [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr z, int x, int y, int w, int e, uint f);
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
   [DllImport("user32.dll")] public static extern void mouse_event(uint f, int x, int y, uint d, UIntPtr e);
 }
@@ -30,6 +31,8 @@ $env:DATSPIN_PDFIUM = "$PWD/third_party/pdfium/pdfium.dll"
 $a = Start-Process -PassThru "target/release/datspin-pdf.exe" "`"$PWD/tests/data/page.pdf`""
 for ($i = 0; $i -lt 60 -and $a.MainWindowHandle -eq 0; $i++) { Start-Sleep -Milliseconds 250; $a.Refresh() }
 $script:h = $a.MainWindowHandle; Start-Sleep 2; [U]::SetForegroundWindow($h) | Out-Null
+# above the others, whatever comes to the front
+[U]::SetWindowPos($h, [IntPtr](-1), 0, 0, 0, 0, 3) | Out-Null
 $c = New-Object U+R; [U]::GetClientRect($h, [ref]$c) | Out-Null; $r = Rect
 "window $($r.Ri - $r.L) x $($r.B - $r.T) at $($r.L), $($r.T); inside $($c.Ri) x $($c.B); screen $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
 Shot "1-start"
@@ -53,5 +56,5 @@ To ($r.Ri - 124) ($r.T + 20); Down; Up; Must ([U]::IsIconic($h)) "small by its b
 [U]::ShowWindow($h, 9) | Out-Null; Start-Sleep 1; $r = Rect
 # the edge at the top
 To ($r.L + 420) ($r.T + 1); Down; To ($r.L + 420) ($r.T + 21); To ($r.L + 420) ($r.T + 31); Up; $n = Rect
-Must ($n.T - $r.T -gt 15 -and $n.B -eq $r.B) "pulled at the top edge ($($n.T - $r.T))"; Shot "5-end"
+Must (($n.T - $r.T) -gt 15 -and $n.B -eq $r.B) "pulled at the top edge ($($n.T - $r.T))"; Shot "5-end"
 To ($n.Ri - 30) ($n.T + 20); Down; Up; $a.WaitForExit(5000) | Out-Null; Must $a.HasExited "closed by its button"
