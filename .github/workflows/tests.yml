@@ -25,3 +25,12 @@ jobs:
       - if: runner.os == 'macOS'
         uses: actions/upload-artifact@v6
         with: { name: mac-window, path: 'window.*' }
+      # and on Windows: the window with its own buttons, the pointer on them, a real click; pictures of the whole screen
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cargo build --release
+          ./tests/window.ps1
+      - if: runner.os == 'Windows' && !cancelled()
+        uses: actions/upload-artifact@v6
+        with: { name: windows-window, path: 'windows-*.png' }

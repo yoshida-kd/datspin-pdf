@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Datspin PDF",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Keeps the PDF as it came and a copy with your marks apart, and opens the copy in Datspin PDF",
   "author": "yoshida-kd",
   "icons": { "32": "icon.png" },

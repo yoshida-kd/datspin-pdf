@@ -50,6 +50,26 @@ pub fn go(a: &mut App, el: &ActiveEventLoop) -> bool {
         // how long until every small page in sight is drawn
         "thumbs" => { let t = Instant::now(); while a.thumbs_missing() && t.elapsed().as_secs() < 20 { if let Ok(n) = a.news.recv_timeout(Duration::from_millis(5)) { a.hear(n); } a.ask(); } println!("thumbs {:.0} ms", t.elapsed().as_secs_f64() * 1000.); }
         "blank" => { println!("blank {:.1} %", 100. * a.blank.0 / a.blank.1.max(1.)); a.blank = (0., 0.); }
+        // the window's bar, as the system asks and tells: nc x y [click|double]
+        #[cfg(windows)]
+        "nc" => {
+            use windows_sys::Win32::{Foundation::{POINT, RECT}, Graphics::Gdi::ClientToScreen, UI::WindowsAndMessaging::*};
+            use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+            let Some(RawWindowHandle::Win32(h)) = a.window.as_ref().and_then(|w| w.window_handle().ok()).map(|h| h.as_raw()) else { return true };
+            // SAFETY: our own window, plain numbers
+            unsafe {
+                let h = h.hwnd.get() as _;
+                let mut p = POINT { x: n(0) as i32, y: n(1) as i32 };
+                ClientToScreen(h, &mut p);
+                let at = (p.y as isize) << 16 | (p.x as isize & 0xffff);
+                let hit = SendMessageW(h, WM_NCHITTEST, 0, at);
+                SendMessageW(h, WM_NCMOUSEMOVE, hit as usize, at);
+                if rest.contains("click") { PostMessageW(h, WM_NCLBUTTONDOWN, hit as usize, at); PostMessageW(h, WM_NCLBUTTONUP, hit as usize, at); }
+                let (mut all, mut inside) = (RECT::default(), RECT::default());
+                GetWindowRect(h, &mut all); GetClientRect(h, &mut inside);
+                println!("nc {rest}: hit {hit}, window {}x{}, inside {}x{}, full {}, small {}", all.right - all.left, all.bottom - all.top, inside.right, inside.bottom, IsZoomed(h), IsIconic(h));
+            }
+        }
         "press" => a.press = rest.parse().ok(),
         // a button, really clicked: "do" goes past what press() lets through. tapf: with a finger
         "tap" | "tapf" => {

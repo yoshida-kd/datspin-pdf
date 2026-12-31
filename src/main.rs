@@ -16,6 +16,7 @@ mod fonts;
 #[cfg(target_os = "macos")]
 mod mac;
 mod forms;
+mod frame;
 mod icons;
 mod keeping;
 mod layers;
@@ -1737,6 +1738,8 @@ impl App {
         if plain { self.draw_list(c, k); self.draw_pad(c, k); }
         self.draw_chosen(c, k);
         self.draw_peek(c, k);
+        #[cfg(windows)]
+        { let h = self.strip() as i32; frame::tell(h, self.buttons.iter().map(|b| b.0).filter(|r| r.y < h && r.y + r.h <= h + 1).collect()); }
         if self.ask.is_some() {
             // a question waits for its answer: all else steps back
             if !matches!(self.ask, Some((Ask::Page, _))) { for p in c.px.iter_mut() { *p = (*p >> 1 & 0x7f7f7f) + (*p >> 3 & 0x1f1f1f); } }
@@ -2049,10 +2052,21 @@ impl ApplicationHandler for App {
         }
         if self.window.is_some() { return; }
         let mut a = Window::default_attributes().with_title(self.doc.as_ref().map_or("Datspin PDF".into(), |d| title(&d.path))).with_visible(false).with_maximized(self.kept.max).with_theme(tabs::frame_theme(self.kept.theme)).with_min_inner_size(LogicalSize::new(640., 420.));
-        a = match self.kept.size { Some((w, h)) => a.with_inner_size(PhysicalSize::new(w, h)), None => a.with_inner_size(LogicalSize::new(1280., 860.)) };
+        // the system's bar is ours: without this the window would be higher by it at each start
+        #[cfg(windows)]
+        let less = |h: u32| h.saturating_sub(frame::saved()).max(1);
+        #[cfg(not(windows))]
+        let less = |h: u32| h;
+        a = match self.kept.size.map(|(w, h)| (w, less(h))) { Some((w, h)) => a.with_inner_size(PhysicalSize::new(w, h)), None => a.with_inner_size(LogicalSize::new(1280., 860.)) };
         // where it was, if that is on a screen still
         if let Some((x, y)) = self.kept.at.filter(|&(x, y)| el.available_monitors().any(|m| { let (p, z) = (m.position(), m.size()); x + 60 > p.x && x + 60 < p.x + z.width as i32 && y + 10 > p.y && y + 40 < p.y + z.height as i32 })) { a = a.with_position(PhysicalPosition::new(x, y)); }
         let w = Rc::new(el.create_window(a).expect("a window"));
+        #[cfg(windows)]
+        {
+            use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+            let want = self.kept.size.unwrap_or(((1280. * w.scale_factor()) as u32, (860. * w.scale_factor()) as u32));
+            if let Ok(RawWindowHandle::Win32(h)) = w.window_handle().map(|h| h.as_raw()) { let p = self.proxy.clone(); frame::begin(h.hwnd.get() as _, (want.0 as i32, want.1 as i32), move || if let Some(p) = p.get() { let _ = p.send_event(()); }); }
+        }
         let z = w.inner_size();
         self.size = (z.width.into(), z.height.into());
         self.measure(&w);
@@ -2098,6 +2112,9 @@ impl ApplicationHandler for App {
                 }
             }
         }
+        // the pointer went to one of the window's buttons, or from them: it is on nothing of ours
+        #[cfg(windows)]
+        if frame::news() { if frame::over().is_some() && self.drag == Drag::None { self.mouse = (-1., -1.); self.hover.0 = None; } self.wake(); }
         while let Ok(n) = self.news.try_recv() { self.hear(n); }
     }
     fn about_to_wait(&mut self, el: &ActiveEventLoop) {
@@ -2168,6 +2185,8 @@ impl ApplicationHandler for App {
             WindowEvent::ScaleFactorChanged { scale_factor, .. } => { let _ = scale_factor; self.fit_screen(); }
             // onto another screen, perhaps
             WindowEvent::Moved(_) => self.fit_screen(),
+            #[cfg(windows)]
+            WindowEvent::Focused(_) => self.wake(),
             WindowEvent::ThemeChanged(t) => { if self.kept.theme == 0 { self.dark = t == Theme::Dark; } self.wake(); }
             WindowEvent::ModifiersChanged(m) => self.mods = m.state(),
             WindowEvent::CursorMoved { position: p, .. } => self.moved(p.x, p.y),

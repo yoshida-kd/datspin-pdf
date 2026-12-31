@@ -2,7 +2,7 @@
   "name": "datspin-pdf-viewer",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "publisher": "yoshida-kd",
   "license": "MIT",
   "repository": {

@@ -8,6 +8,8 @@ say() { printf '%-52s %8s  (limit %s)' "$1" "$2" "$3"; if awk "BEGIN{exit !($2 <
 middle() { for _ in 1 2 3 4 5 6 7 8 9; do bash scripts/wine.sh "$1" 1; done | grep -oE '^ms.*' | awk -F'[()]' -v k="$2" '{print $(2 * k)}' | sort -n | awk '{a[NR]=$1} END{print NR ? a[int((NR + 1) / 2)] : 9999}'; }
 start() { local m; for _ in 1 2 3; do m=$(middle "$2" 2); awk "BEGIN{exit !($m <= $3)}" && break; done; say "$1" "$m" "$3"; }
 mkdir -p work/speed
+# a window of the full size waits two seconds for a window manager, and there is none here
+find work/first/prefix -name native.json -exec sed -i 's/"max":true/"max":false/' {} +
 [ -f work/speed/plain.pdf ] || cp work/real_rfig.pdf work/speed/plain.pdf
 [ -f work/speed/scan.pdf ] || cp work/real_scan.pdf work/speed/scan.pdf
 [ -f work/speed/helvetica.pdf ] || cp work/native/five.pdf work/speed/helvetica.pdf

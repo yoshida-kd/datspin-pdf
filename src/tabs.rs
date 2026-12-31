@@ -110,6 +110,37 @@ impl App {
         let paper = doc.and_then(|d| d.zot.as_ref()).and_then(|z| self.papers.get(&z.key)).and_then(|a| if let crate::zotero::Answer::Paper(p) = a { Some(p.line()) } else { None });
         paper.filter(|l| !l.is_empty()).unwrap_or_else(|| doc.map_or(tr("書庫").into(), |d| d.path.file_name().unwrap_or_default().to_string_lossy().into_owned()))
     }
+    /// The window's three buttons, at the right end of the row (Windows). How wide they are. DATSPIN_FRAME: to look at them elsewhere.
+    fn draw_caption(&mut self, c: &mut Canvas, k: &Colours, w: i32, h: i32) -> i32 {
+        #[cfg(windows)]
+        let (over, full) = { use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle}; (crate::frame::over(), self.window.as_ref().and_then(|w| w.window_handle().ok()).is_some_and(|h| matches!(h.as_raw(), RawWindowHandle::Win32(h) if crate::frame::full(h.hwnd.get() as _)))) };
+        #[cfg(not(windows))]
+        let (over, full) = { let Some(v) = std::env::var_os("DATSPIN_FRAME") else { return 0 }; (Some(crate::frame::Part::Close).filter(|_| v == "close"), v == "full") };
+        let z = self.dpi;
+        let each = (crate::frame::WIDE * z).round() as i32;
+        let awake = self.window.as_ref().is_none_or(|w| w.has_focus());
+        for (i, p) in [crate::frame::Part::Small, crate::frame::Part::Full, crate::frame::Part::Close].into_iter().enumerate() {
+            let r = Rect::new(w - (3 - i as i32) * each, 0, each, h);
+            let on = over == Some(p);
+            if on { c.fill(r, if p == crate::frame::Part::Close { 0xc42b1c } else { paint::mix(k.line, k.soft, 60) }); }
+            let col = if on && p == crate::frame::Part::Close { 0xffffff } else if awake || on { k.text } else { k.soft };
+            // whole dots, one wide: thin and sharp as the system's
+            let (t, d) = ((z.round() as i32).max(1), (10. * z).round() as i32);
+            let (x, y) = (r.x + (r.w - d) / 2, r.y + (r.h - d) / 2);
+            match p {
+                crate::frame::Part::Small => c.fill(Rect::new(x, y + d / 2, d, t), col),
+                crate::frame::Part::Full if full => {
+                    let q = (2. * z).round() as i32;
+                    c.frame(Rect::new(x, y + q, d - q, d - q), col, t);
+                    c.fill(Rect::new(x + q, y, d - q, t), col);
+                    c.fill(Rect::new(x + d - t, y, t, d - q), col);
+                }
+                crate::frame::Part::Full => c.frame(Rect::new(x, y, d, d), col, t),
+                _ => { let (x, y, d) = (x as f32, y as f32, d as f32); for (a, b) in [((x, y), (x + d, y + d)), ((x + d, y), (x, y + d))] { c.line(&[a, b], 1.1 * z as f32, col, false); } }
+            }
+        }
+        3 * each
+    }
     pub fn draw_strip(&mut self, c: &mut Canvas, k: &Colours) {
         let s = self.s;
         let px = |v: f64| (v * s).round() as i32;
@@ -125,7 +156,8 @@ impl App {
             if !self.m.locked && dirty && !(self.auto_offered() && self.auto_on() && !self.m.no_auto && !self.blacks()) { l.push((tr("上書き保存"), if e { Do::EditSave } else { Do::Save }, true, true)); }
         }
         let room = (self.tabs.len() as i32 * px(110.)).min(w / 2);
-        let mut end = w - px(10.);
+        let cap = self.draw_caption(c, k, w, h);
+        let mut end = w - cap - px(10.);
         self.over.clear();
         for (t, d, on, ok) in l {
             // what is not saved is told in words, too
@@ -158,6 +190,8 @@ impl App {
         }
         // nothing is open: no tab
         if self.tabs.len() == 1 && self.doc.is_none() { return; }
+        // something to hold the window by
+        if cap > 0 { end -= px(60.); }
         let each = ((end - px(44.) - left) / self.tabs.len() as i32).min(px(TAB));
         let z = 13. * s as f32;
         // one more, after them

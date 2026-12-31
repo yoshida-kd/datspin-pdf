@@ -2,7 +2,7 @@
 # Datspin PDF starts it when it is there. After NDLOCR-Lite of the National Diet Library, Japan (CC BY 4.0), see src/main.rs.
 [package]
 name = "datspin-ocr"
-version = "0.0.0"
+version = "0.0.1"
 edition = "2024"
 license = "MIT AND CC-BY-4.0"
 publish = false

@@ -11,12 +11,12 @@
 <body>
 <header class="top"><div class="wrap"><a class="brand" id="home" href="./"><img src="icon-small.svg" width="28" height="28" alt=""> Datspin PDF</a></div></header>
 <main><div class="hero"><div class="wrap">
-<h1 id="say" style="font-size:clamp(24px,4vw,34px);letter-spacing:0;line-height:1.35">0.0.0</h1>
+<h1 id="say" style="font-size:clamp(24px,4vw,34px);letter-spacing:0;line-height:1.35">0.0.1</h1>
 <p class="lead" id="how"></p>
 <div class="actions"><a class="button primary" id="get" href="./#download">Download</a> <a class="button secondary" id="new" href="https://github.com/yoshida-kd/datspin-pdf/releases">Changes</a></div>
 <script>
 // Opened by the app as update.html#1.0.0-windows-ja. What stands behind the # stays in this browser.
-const last = "0.0.0", d = "https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/";
+const last = "0.0.1", d = "https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/";
 const [have, os, lang] = location.hash.slice(1).split("-");
 const ja = (lang || navigator.language).startsWith("ja"), n = v => v.split(".").map(Number), t = (a, b) => ja ? a : b;
 const known = /^\d+\.\d+\.\d+$/.test(have || ""), a = known ? n(have) : [0, 0, 0], b = n(last);
