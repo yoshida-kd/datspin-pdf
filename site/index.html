@@ -31,7 +31,6 @@
     </a>
     <nav>
       <a href="guide/">Guide</a>
-      <a href="#download">Download</a>
       <span class="nav-end">
         <a class="icon" href="https://github.com/yoshida-kd/datspin-pdf" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
         <a class="lang" href="ja/" hreflang="ja" lang="ja" data-lang="ja" title="日本語" aria-label="日本語">JA</a>
@@ -41,21 +40,61 @@
 </header>
 
 <main>
-<div class="hero">
+<div class="hero front">
   <div class="wrap">
-    <h1>Datspin PDF</h1>
-    <p class="tagline">A fast PDF app for reading and writing</p>
-    <p class="lead">Read, mark, edit, black out and present. Nothing leaves your machine.</p>
+    <h1>Read. Write. Right away.</h1>
+    <p class="lead">Datspin PDF is a free, open source PDF app.</p>
     <div class="actions">
       <a class="button primary" id="get" href="#download">Download</a>
-      <a class="button secondary" href="guide/">Guide</a>
+      <a class="button secondary" href="guide/">See how it works</a>
     </div>
     <p class="get-note" id="get-note"></p>
-    <figure class="figure" style="margin-top:36px">
-      <img src="images/window-en.png" width="1280" height="860" alt="A page with a highlight and a circle, and a comment beside it">
-    </figure>
+    <img class="shot" src="images/window-en.png" width="2560" height="1760" alt="A page with marks, a circle, and comments beside it, one drawn by hand and one typed">
   </div>
 </div>
+
+<section>
+  <div class="wrap">
+    <div class="row">
+      <div class="say"><h2>Comments, beside the page.</h2><p>Go over the words, then type or write with a pen. Nothing is covered, and each comment stays level with what it is about.</p></div>
+      <img src="images/comment-en.png" width="1500" height="700" loading="lazy" alt="Beside the marked words a little map drawn by hand, and a typed comment">
+    </div>
+    <div class="row">
+      <div class="say"><h2>Not only covered. Gone.</h2><p>Words and pictures you black out are taken out of the file. That is checked, and then a new file is written.</p></div>
+      <img src="images/black-en.png" width="1500" height="1000" loading="lazy" alt="A form with names and telephone numbers in black">
+    </div>
+    <div class="row">
+      <div class="say"><h2>And on to the talk.</h2><p>Open the PDF of your slides and start. Your own screen has the next slide, your notes and a clock.</p></div>
+      <img src="images/show-en.png" width="1800" height="1238" loading="lazy" alt="The presenter's screen: this slide, the next, notes and a clock">
+    </div>
+    <div class="row">
+      <div class="say"><h2>Pages, put in order.</h2><p>Move, turn, delete, add. Trim margins and number pages here, too. Until you save, the file stays as it is.</p></div>
+      <img src="images/pages-en.png" width="1800" height="872" loading="lazy" alt="The pages of a file as small pictures, to be put in order">
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 class="middle">On your machine, and only there.</h2>
+    <div class="facts">
+      <div><h3>No network</h3><p>Neither your files nor what you do goes anywhere. The app does not even look for new versions by itself.</p></div>
+      <div><h3>Seen in other apps</h3><p>Marks go into the PDF as standard annotations.</p></div>
+      <div><h3>Free for good</h3><p>No advertisements, no account. All of the source is open.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="middle">Goes with it</h2>
+    <div class="features three">
+      <div class="feature"><h3>In VS Code</h3><p><a href="https://marketplace.visualstudio.com/items?itemName=yoshida-kd.datspin-pdf-viewer">Datspin PDF Viewer</a> shows PDFs, and nothing else. Big ones open at once, over Remote-SSH too.</p></div>
+      <div class="feature"><h3>The words of scans</h3><p>With Datspin PDF OCR the words of scanned pages can be found and selected (printed Japanese, 140 MB). <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-setup.exe">Windows</a>, <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-amd64.deb">Ubuntu</a></p></div>
+      <div class="feature"><h3>For programs</h3><p><a href="datspin-scan/">datspin-scan</a> is a command that makes scanned books easier to read, and gives the words of a PDF. It comes with the app. By itself: <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-scan-win-x64.zip">Windows</a>, <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-scan-linux-x64.tar.xz">Linux</a></p></div>
+    </div>
+  </div>
+</section>
 
 <section id="download" class="alt">
   <div class="wrap">
@@ -64,59 +103,7 @@
       <tr id="get-windows"><td>Windows 10, 11</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-setup.exe"><strong>datspin-pdf-setup.exe</strong></a><p>Windows may say that it does not know the publisher, since the file is not signed: “More info”, then “Run anyway”.</p></td></tr>
       <tr id="get-linux"><td>Ubuntu 24.04 –</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-amd64.deb"><strong>datspin-pdf-amd64.deb</strong></a><p>In the folder it is in: <code>sudo apt install ./datspin-pdf-amd64.deb</code></p></td></tr>
       <tr id="get-macos"><td>macOS 13 –</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-mac.zip"><strong>datspin-pdf-mac.zip</strong></a> (a trial)<p>macOS stops it the first time, since the app is not yet known to Apple: open it once, then System Settings, Privacy &amp; Security, “Open Anyway”.</p></td></tr>
-      <tr><td>VS Code</td><td><a href="https://marketplace.visualstudio.com/items?itemName=yoshida-kd.datspin-pdf-viewer"><strong>Datspin PDF Viewer</strong></a><p>Shows PDFs in VS Code, and nothing else.</p></td></tr>
     </table>
-    <p style="margin-top:14px">To find and select the words of scanned pages (printed Japanese), add Datspin PDF OCR: <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-setup.exe">Windows</a>, <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-amd64.deb">Ubuntu</a> (140 MB each).</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>What it does</h2>
-    <div class="features">
-      <div class="feature">
-        <h3>Read</h3>
-        <p>Tabs, bookmarks, search, two pages side by side, dark colours. A big file opens at once.</p>
-      </div>
-      <div class="feature">
-        <h3>Mark</h3>
-        <p>Highlighter, underline, pen, shapes and text go into the PDF as standard annotations, so that other apps show them.</p>
-      </div>
-      <div class="feature">
-        <h3>Comment</h3>
-        <p>Beside the page, on the height of what it is about. Typed, or written by hand with a pen.</p>
-      </div>
-      <div class="feature">
-        <h3>Edit pages</h3>
-        <p>Order, turn, delete, add and take out pages; trim margins, add page numbers, make files smaller.</p>
-      </div>
-      <div class="feature">
-        <h3>Black out</h3>
-        <p>Words and pictures under the black are taken out of the file, and that is checked before a new file is written.</p>
-      </div>
-      <div class="feature">
-        <h3>Present</h3>
-        <p>Two screens: the slides, and on yours the next slide, your notes and a clock.</p>
-      </div>
-      <div class="feature">
-        <h3>Notes</h3>
-        <p>New sheets, ruled or squared, written on with a pen and kept as PDFs in a folder of yours.</p>
-      </div>
-      <div class="feature">
-        <h3>On your machine</h3>
-        <p>The app never goes on the network, and does not look for new versions by itself.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <h2>For programs: datspin-scan</h2>
-    <p>A command that makes scanned books easier to read, and gives the words of a PDF, for other programs and AI assistants. It comes with the app; by itself: <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-scan-win-x64.zip">Windows</a>, <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-scan-linux-x64.tar.xz">Linux</a>. <a href="datspin-scan/">How it is used</a>. At the left a scan made for this page, at the right what comes of it:</p>
-    <figure class="figure">
-      <img src="images/scan.jpg" width="1400" height="488" alt="Left: a scanned spread, bent and grey. Right: two straight, white pages">
-    </figure>
   </div>
 </section>
 </main>

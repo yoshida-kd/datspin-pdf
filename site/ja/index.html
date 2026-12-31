@@ -24,7 +24,6 @@ document.addEventListener('click', function (e) { try { var a = e.target.closest
     </a>
     <nav>
       <a href="../ja/guide/">手引き</a>
-      <a href="../ja/#download">ダウンロード</a>
       <span class="nav-end">
         <a class="icon" href="https://github.com/yoshida-kd/datspin-pdf" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
         <a class="lang" href="../" hreflang="en" lang="en" data-lang="en" title="English" aria-label="English">EN</a>
@@ -34,21 +33,61 @@ document.addEventListener('click', function (e) { try { var a = e.target.closest
 </header>
 
 <main>
-<div class="hero">
+<div class="hero front">
   <div class="wrap">
-    <h1>Datspin PDF</h1>
-    <p class="tagline">読んで書ける、速い PDF アプリ</p>
-    <p class="lead">読む、書き込む、直す、墨消しする、発表する。ファイルは外へ送りません。</p>
+    <h1><span>読む。書く。</span><span>すぐに。</span></h1>
+    <p class="lead">Datspin PDF は、無料でオープンソースの PDF アプリです。</p>
     <div class="actions">
       <a class="button primary" id="get" href="#download">ダウンロード</a>
-      <a class="button secondary" href="guide/">手引き</a>
+      <a class="button secondary" href="guide/">使い方を見る</a>
     </div>
     <p class="get-note" id="get-note"></p>
-    <figure class="figure" style="margin-top:36px">
-      <img src="../images/window-ja.png" width="1280" height="860" alt="蛍光ペンと丸囲みのあるページと、その隣のコメント">
-    </figure>
+    <img class="shot" src="../images/window-ja.png" width="2560" height="1760" alt="蛍光ペン、丸囲み、手書きと文字のコメントがあるページ">
   </div>
 </div>
+
+<section>
+  <div class="wrap">
+    <div class="row">
+      <div class="say"><h2><span>コメントは、</span><span>ページの隣に。</span></h2><p>文をなぞって、キーボードでもペンでも書けます。文字を隠さず、同じ高さに並びます。</p></div>
+      <img src="../images/comment-ja.png" width="1500" height="700" loading="lazy" alt="なぞった文の隣に、手描きの地図と文字のコメントが並ぶ">
+    </div>
+    <div class="row">
+      <div class="say"><h2><span>塗るだけでなく、</span><span>消す。</span></h2><p>墨消しした文字や絵は、ファイルから取り除かれます。消えたことを確かめてから、別のファイルに保存します。</p></div>
+      <img src="../images/black-ja.png" width="1500" height="1000" loading="lazy" alt="名前と連絡先が黒く塗られた書類">
+    </div>
+    <div class="row">
+      <div class="say"><h2>そのまま、発表へ。</h2><p>スライドの PDF を開いて始めるだけ。手元の画面に、次のスライド、メモ、時計が出ます。</p></div>
+      <img src="../images/show-ja.png" width="1800" height="1238" loading="lazy" alt="今のスライド、次のスライド、メモ、時計が並ぶ手元の画面">
+    </div>
+    <div class="row">
+      <div class="say"><h2><span>ページを、</span><span>並べ直す。</span></h2><p>動かす、回す、消す、足す。余白の切り取りやページ番号もここで。保存するまで、元のファイルは変わりません。</p></div>
+      <img src="../images/pages-ja.png" width="1800" height="872" loading="lazy" alt="ページが小さく並んだ編集の画面">
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 class="middle">あなたのパソコンの中だけで。</h2>
+    <div class="facts">
+      <div><h3>通信しない</h3><p>ファイルも使い方も、どこにも送りません。新しい版も、自分からは調べません。</p></div>
+      <div><h3>ほかのアプリでも見える</h3><p>書き込みは標準の注釈として PDF に入ります。</p></div>
+      <div><h3>ずっと無料</h3><p>広告も登録もありません。ソースはすべて公開しています。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="middle">一緒に使えるもの</h2>
+    <div class="features three">
+      <div class="feature"><h3>VS Code で見る</h3><p><a href="https://marketplace.visualstudio.com/items?itemName=yoshida-kd.datspin-pdf-viewer">Datspin PDF Viewer</a>。大きな PDF も Remote-SSH 越しにすぐ開く、見るだけの拡張機能です。</p></div>
+      <div class="feature"><h3>スキャンの文字を探す</h3><p>Datspin PDF OCR を足すと、スキャンしたページの文字を検索・選択できます（印刷された日本語、140 MB）。<a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-setup.exe">Windows</a>・<a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-amd64.deb">Ubuntu</a></p></div>
+      <div class="feature"><h3>プログラムから使う</h3><p><a href="../datspin-scan/">datspin-scan</a> は、スキャンした本を読みやすくし、PDF の文字を取り出すコマンドです。アプリに付いています。単独: <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-scan-win-x64.zip">Windows</a>・<a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-scan-linux-x64.tar.xz">Linux</a></p></div>
+    </div>
+  </div>
+</section>
 
 <section id="download" class="alt">
   <div class="wrap">
@@ -57,59 +96,7 @@ document.addEventListener('click', function (e) { try { var a = e.target.closest
       <tr id="get-windows"><td>Windows 10・11</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-setup.exe"><strong>datspin-pdf-setup.exe</strong></a><p>署名の無いファイルなので、発行元が分からないという警告が出ることがあります。「詳細情報」から「実行」を選ぶと入れられます。</p></td></tr>
       <tr id="get-linux"><td>Ubuntu 24.04 以降</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-amd64.deb"><strong>datspin-pdf-amd64.deb</strong></a><p>ファイルのあるフォルダーで <code>sudo apt install ./datspin-pdf-amd64.deb</code></p></td></tr>
       <tr id="get-macos"><td>macOS 13 以降</td><td><a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-mac.zip"><strong>datspin-pdf-mac.zip</strong></a>（試験版）<p>まだ Apple に登録していないアプリなので、はじめは止められます。一度開いてから、「システム設定」の「プライバシーとセキュリティ」で「このまま開く」を選んでください。</p></td></tr>
-      <tr><td>VS Code</td><td><a href="https://marketplace.visualstudio.com/items?itemName=yoshida-kd.datspin-pdf-viewer"><strong>Datspin PDF Viewer</strong></a><p>VS Code で PDF を見るだけの拡張機能です。</p></td></tr>
     </table>
-    <p style="margin-top:14px">スキャンしたページの文字を検索・選択できるようにするには、Datspin PDF OCR（印刷された日本語用）も入れてください: <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-setup.exe">Windows</a>、<a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-ocr-amd64.deb">Ubuntu</a>（各 140 MB）。</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>できること</h2>
-    <div class="features">
-      <div class="feature">
-        <h3>読む</h3>
-        <p>タブ、しおり、検索、見開き、暗い配色。大きなファイルもすぐに開きます。</p>
-      </div>
-      <div class="feature">
-        <h3>書き込む</h3>
-        <p>蛍光ペン、下線、ペン、図形、文字。標準の注釈として PDF に入るので、ほかのアプリでも見えます。</p>
-      </div>
-      <div class="feature">
-        <h3>コメント</h3>
-        <p>ページのすぐ隣、対象と同じ高さに並びます。文字でも、ペンの手書きでも書けます。</p>
-      </div>
-      <div class="feature">
-        <h3>ページを直す</h3>
-        <p>並べ替え、回転、削除、追加、抜き出し。余白の切り取り、ページ番号、ファイルを小さくすることもできます。</p>
-      </div>
-      <div class="feature">
-        <h3>墨消しする</h3>
-        <p>塗った所の文字や絵をファイルから取り除き、消えたことを確かめてから、別のファイルに保存します。</p>
-      </div>
-      <div class="feature">
-        <h3>発表する</h3>
-        <p>2 画面で使えます。手元には次のスライド、メモ、時計が出ます。</p>
-      </div>
-      <div class="feature">
-        <h3>ノート</h3>
-        <p>罫線や方眼の紙にペンで書き、PDF としてご自分のフォルダーに残します。</p>
-      </div>
-      <div class="feature">
-        <h3>外へ送らない</h3>
-        <p>アプリは通信しません。新しい版も自分からは調べません。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <h2>ほかのプログラムから使う: datspin-scan</h2>
-    <p>スキャンした本を読みやすくし、PDF の文字を取り出すコマンドです。ほかのプログラムや AI アシスタントからも使えます。アプリに付いています。単独の版: <a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-scan-win-x64.zip">Windows</a>、<a href="https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-scan-linux-x64.tar.xz">Linux</a>。<a href="../datspin-scan/">使い方（英語）</a>。下の図の左が、このページのために作ったスキャン、右がその結果です。</p>
-    <figure class="figure">
-      <img src="../images/scan.jpg" width="1400" height="488" alt="左: 曲がって灰色のスキャン。右: まっすぐで白い 2 ページ">
-    </figure>
   </div>
 </section>
 </main>
