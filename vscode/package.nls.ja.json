@@ -1,0 +1,15 @@
+{
+  "extension.displayName": "Datspin PDF Viewer",
+  "extension.description": "速い PDF ビューワー。とても大きな PDF も、Remote-SSH 越しでも、すぐに開きます。検索・コピー・しおり・ページの縮小一覧。",
+  "customEditor.pdf": "Datspin PDF Viewer",
+  "command.pdfGoToPage.title": "ページへ移動（PDF）",
+  "command.pdfGoToSection.title": "節へ移動（PDF）",
+  "command.pdfZoomIn.title": "拡大（PDF）",
+  "command.pdfZoomOut.title": "縮小（PDF）",
+  "command.pdfSelectZoom.title": "倍率を選ぶ（PDF）",
+  "command.pdfSaveAs.title": "別名で保存（PDF）",
+  "command.pdfFitWidth.title": "合わせ方を切り替える: 自動・幅・ページ全体（PDF）",
+  "command.pdfBack.title": "戻る (Alt+←)",
+  "command.pdfForward.title": "進む (Alt+→)",
+  "command.pdfThumbnails.title": "頁の縮小一覧 (PDF)"
+}

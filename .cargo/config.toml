@@ -1,0 +1,4 @@
+# Made for speed, but with few copies of what is called from many places: 5.8 MB instead of 6.35, as quick to start (2026-12-29).
+# opt-level "s" for our own code gave 5.6 MB and took 2 to 3 ms more to start. ocr/ is made without this (scripts/ocr.sh).
+[build]
+rustflags = ["-C", "llvm-args=-inline-threshold=5"]

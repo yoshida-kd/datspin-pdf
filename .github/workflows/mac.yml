@@ -1,0 +1,24 @@
+name: mac
+# The Mac app as people get it: the file of the newest release, on Apple silicon and on Intel. Is it signed, does macOS let it start, does a window come?
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  start:
+    if: github.repository == 'yoshida-kd/datspin-pdf'
+    strategy: { fail-fast: false, matrix: { os: [macos-latest, macos-15-intel] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -fsSLO https://github.com/yoshida-kd/datspin-pdf/releases/latest/download/datspin-pdf-mac.zip
+          ditto -x -k datspin-pdf-mac.zip .
+          codesign --verify --deep --strict --verbose=2 "Datspin PDF.app"
+          spctl --assess --type execute --verbose=2 "Datspin PDF.app" || echo "::warning::not notarized: people have to allow it"
+          DATSPIN_TEST="$(printf 'wait 3000\nsay\nshot %s/window.ppm\nwait 1500\nquit\n' "$PWD")" "Datspin PDF.app/Contents/MacOS/datspin-pdf" "$PWD/tests/data/page.pdf" | tee said
+          grep '^page 1 of' said
+          "Datspin PDF.app/Contents/MacOS/datspin-scan" --version
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: 'window-${{ matrix.os }}', path: window.ppm }

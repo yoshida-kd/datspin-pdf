@@ -1,0 +1,10 @@
+[package]
+name = "softbuffer"
+version = "0.4.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+ndk = { version = "0.9", default-features = false }
+raw-window-handle = "0.6"

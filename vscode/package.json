@@ -1,0 +1,223 @@
+{
+  "name": "datspin-pdf-viewer",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "0.0.0",
+  "publisher": "yoshida-kd",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yoshida-kd/datspin-pdf"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#c40000",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "pdf",
+    "pdf viewer",
+    "pdf preview",
+    "pdf reader",
+    "large pdf",
+    "remote-ssh"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "datspinPdf.goToPage",
+        "title": "%command.pdfGoToPage.title%",
+        "category": "Datspin PDF"
+      },
+      {
+        "command": "datspinPdf.goToSection",
+        "title": "%command.pdfGoToSection.title%",
+        "category": "Datspin PDF",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "datspinPdf.thumbnails",
+        "title": "%command.pdfThumbnails.title%",
+        "category": "Datspin PDF",
+        "icon": "$(layout-sidebar-left)"
+      },
+      {
+        "command": "datspinPdf.back",
+        "title": "%command.pdfBack.title%",
+        "category": "Datspin PDF",
+        "icon": "$(arrow-left)",
+        "enablement": "datspinPdf.canGoBack"
+      },
+      {
+        "command": "datspinPdf.forward",
+        "title": "%command.pdfForward.title%",
+        "category": "Datspin PDF",
+        "icon": "$(arrow-right)",
+        "enablement": "datspinPdf.canGoForward"
+      },
+      {
+        "command": "datspinPdf.zoomIn",
+        "title": "%command.pdfZoomIn.title%",
+        "category": "Datspin PDF",
+        "icon": "$(zoom-in)"
+      },
+      {
+        "command": "datspinPdf.zoomOut",
+        "title": "%command.pdfZoomOut.title%",
+        "category": "Datspin PDF",
+        "icon": "$(zoom-out)"
+      },
+      {
+        "command": "datspinPdf.selectZoom",
+        "title": "%command.pdfSelectZoom.title%",
+        "category": "Datspin PDF"
+      },
+      {
+        "command": "datspinPdf.saveAs",
+        "title": "%command.pdfSaveAs.title%",
+        "category": "Datspin PDF",
+        "icon": "$(save-as)"
+      },
+      {
+        "command": "datspinPdf.fitWidth",
+        "title": "%command.pdfFitWidth.title%",
+        "category": "Datspin PDF",
+        "icon": "$(arrow-both)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "datspinPdf.goToPage",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.goToSection",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.thumbnails",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.back",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.forward",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.zoomIn",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.zoomOut",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.selectZoom",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.saveAs",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        },
+        {
+          "command": "datspinPdf.fitWidth",
+          "when": "activeCustomEditorId == 'datspinPdf.view'"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "datspinPdf.thumbnails",
+          "when": "activeCustomEditorId == 'datspinPdf.view'",
+          "group": "navigation@7"
+        },
+        {
+          "command": "datspinPdf.back",
+          "when": "activeCustomEditorId == 'datspinPdf.view'",
+          "group": "navigation@8"
+        },
+        {
+          "command": "datspinPdf.forward",
+          "when": "activeCustomEditorId == 'datspinPdf.view'",
+          "group": "navigation@9"
+        },
+        {
+          "command": "datspinPdf.zoomOut",
+          "when": "activeCustomEditorId == 'datspinPdf.view'",
+          "group": "navigation@10"
+        },
+        {
+          "command": "datspinPdf.fitWidth",
+          "when": "activeCustomEditorId == 'datspinPdf.view'",
+          "group": "navigation@11"
+        },
+        {
+          "command": "datspinPdf.zoomIn",
+          "when": "activeCustomEditorId == 'datspinPdf.view'",
+          "group": "navigation@12"
+        },
+        {
+          "command": "datspinPdf.goToSection",
+          "when": "activeCustomEditorId == 'datspinPdf.view' && datspinPdf.hasOutline",
+          "group": "navigation@13"
+        },
+        {
+          "command": "datspinPdf.saveAs",
+          "when": "activeCustomEditorId == 'datspinPdf.view'",
+          "group": "navigation@14"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "datspinPdf.view",
+        "displayName": "%customEditor.pdf%",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "datspinPdf.goToPage",
+        "key": "ctrl+g",
+        "when": "activeCustomEditorId == 'datspinPdf.view' && editorAreaFocus"
+      },
+      {
+        "command": "datspinPdf.goToSection",
+        "key": "ctrl+shift+o",
+        "mac": "cmd+shift+o",
+        "when": "activeCustomEditorId == 'datspinPdf.view' && editorAreaFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile && node scripts/fetch-pdfium.mjs && node --check media/preview.js && node --check media/engine.js && node --check media/pdfium_worker.js",
+    "fetch-pdfium": "node scripts/fetch-pdfium.mjs",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,123 @@
+--- a/src/platform/android.rs
++++ b/src/platform/android.rs
+@@ -75,6 +75,22 @@
+ 
+ use self::activity::{AndroidApp, ConfigurationRef, Rect};
+ 
++/// The point of the touch event being handled: is it of a pen, is it its other end, is its button held, when it was made
++/// (nanoseconds), and how hard it was pressed.
++#[derive(Clone, Copy, Debug, Default)]
++pub struct Pen {
++    pub id: u64,
++    pub pen: bool,
++    pub rub: bool,
++    pub button: bool,
++    pub time: i64,
++    pub pressure: f32,
++}
++/// Shows the keyboard on the screen, or takes it away: the one of `NativeActivity` writes nowhere.
++pub static KEYBOARD: std::sync::OnceLock<fn(bool)> = std::sync::OnceLock::new();
++pub static PEN: std::sync::Mutex<Pen> =
++    std::sync::Mutex::new(Pen { id: 0, pen: false, rub: false, button: false, time: 0, pressure: 0. });
++
+ /// Additional methods on [`EventLoop`] that are specific to Android.
+ pub trait EventLoopExtAndroid {
+     /// Get the [`AndroidApp`] which was used to create this event loop.
+--- a/src/platform_impl/android/mod.rs
++++ b/src/platform_impl/android/mod.rs
+@@ -6,7 +6,7 @@
+ use std::sync::{mpsc, Arc, Mutex};
+ use std::time::{Duration, Instant};
+ 
+-use android_activity::input::{InputEvent, KeyAction, Keycode, MotionAction};
++use android_activity::input::{InputEvent, KeyAction, Keycode, MotionAction, ToolType};
+ use android_activity::{
+     AndroidApp, AndroidAppWaker, ConfigurationRef, InputStatus, MainEvent, Rect,
+ };
+@@ -378,11 +378,16 @@
+                 let device_id = event::DeviceId(DeviceId(motion_event.device_id()));
+ 
+                 let phase = match motion_event.action() {
+-                    MotionAction::Down | MotionAction::PointerDown => {
++                    // 211 to 213: Samsung's pens while their button is held
++                    MotionAction::Down | MotionAction::PointerDown | MotionAction::__Unknown(211) => {
+                         Some(event::TouchPhase::Started)
+                     },
+-                    MotionAction::Up | MotionAction::PointerUp => Some(event::TouchPhase::Ended),
+-                    MotionAction::Move => Some(event::TouchPhase::Moved),
++                    MotionAction::Up | MotionAction::PointerUp | MotionAction::__Unknown(212) => {
++                        Some(event::TouchPhase::Ended)
++                    },
++                    MotionAction::Move | MotionAction::__Unknown(213) => {
++                        Some(event::TouchPhase::Moved)
++                    },
+                     MotionAction::Cancel => Some(event::TouchPhase::Cancelled),
+                     _ => {
+                         None // TODO mouse events
+@@ -401,24 +406,36 @@
+                             },
+                         };
+ 
++                    use crate::platform::android::{Pen, PEN};
++                    let button = motion_event.button_state();
++                    let button = button.stylus_primary() || button.stylus_secondary();
+                     for pointer in pointers {
+-                        let location =
+-                            PhysicalPosition { x: pointer.x() as _, y: pointer.y() as _ };
+-                        trace!(
+-                            "Input event {device_id:?}, {phase:?}, loc={location:?}, \
+-                             pointer={pointer:?}"
+-                        );
+-                        let event = event::Event::WindowEvent {
+-                            window_id,
+-                            event: event::WindowEvent::Touch(event::Touch {
+-                                device_id,
+-                                phase,
+-                                location,
+-                                id: pointer.pointer_id() as u64,
+-                                force: Some(Force::Normalized(pointer.pressure() as f64)),
+-                            }),
+-                        };
+-                        callback(event, self.window_target());
++                        let tool = pointer.tool_type();
++                        let pen = matches!(tool, ToolType::Stylus | ToolType::Eraser);
++                        let rub = tool == ToolType::Eraser;
++                        let id = pointer.pointer_id() as u64;
++                        // the points between the last event and this one come first
++                        let mut points = Vec::new();
++                        if phase == event::TouchPhase::Moved {
++                            points.extend(
++                                pointer.history().map(|h| (h.x(), h.y(), h.pressure(), h.event_time())),
++                            );
++                        }
++                        points.push((pointer.x(), pointer.y(), pointer.pressure(), motion_event.event_time()));
++                        for (x, y, pressure, time) in points {
++                            *PEN.lock().unwrap() = Pen { id, pen, rub, button, time, pressure };
++                            let event = event::Event::WindowEvent {
++                                window_id,
++                                event: event::WindowEvent::Touch(event::Touch {
++                                    device_id,
++                                    phase,
++                                    location: PhysicalPosition { x: x as _, y: y as _ },
++                                    id,
++                                    force: Some(Force::Normalized(pressure as f64)),
++                                }),
++                            };
++                            callback(event, self.window_target());
++                        }
+                     }
+                 }
+             },
+@@ -916,10 +933,8 @@
+     pub fn set_ime_cursor_area(&self, _position: Position, _size: Size) {}
+ 
+     pub fn set_ime_allowed(&self, allowed: bool) {
+-        if allowed {
+-            self.app.show_soft_input(true);
+-        } else {
+-            self.app.hide_soft_input(true);
++        if let Some(f) = crate::platform::android::KEYBOARD.get() {
++            f(allowed);
+         }
+     }
+ 

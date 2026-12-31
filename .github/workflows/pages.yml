@@ -1,0 +1,18 @@
+name: pages
+# site/ -> https://yoshida-kd.github.io/datspin-pdf/ . Started by hand after a release: the links go to its files.
+# Once: gh api -X POST repos/yoshida-kd/datspin-pdf/pages -f build_type=workflow
+on: workflow_dispatch
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    if: github.repository == 'yoshida-kd/datspin-pdf'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deployment
+        uses: actions/deploy-pages@v4

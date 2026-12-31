@@ -1,0 +1,13 @@
+# What is done for every dot of the window and every point of the pen. A crate of its own so that it can be made otherwise than
+# the rest of the program.
+[package]
+name = "datspin-paint"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+ab_glyph = "0.2"
+memmap2 = "0.9"
+tiny-skia = { version = "0.11", default-features = false, features = ["std"] }

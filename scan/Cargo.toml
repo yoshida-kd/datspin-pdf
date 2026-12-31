@@ -1,0 +1,35 @@
+[package]
+name = "datspin-scan"
+version = "0.0.0"
+edition = "2021"
+license = "MIT"
+description = "Scans of bound books made into clean pages, without changing a glyph"
+
+[dependencies]
+ash = { version = "0.38", default-features = false, features = ["loaded"] }
+flate2 = "1"
+jpeg-encoder = "0.6"
+# the command only
+libloading = "0.8"
+png = "0.18.1"
+zune-jpeg = "0.5"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "datspin-scan"
+path = "src/cmd/main.rs"
+
+# compared with the Python version by tools/compare.py
+[[bin]]
+name = "scan-op"
+path = "src/op.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[workspace]

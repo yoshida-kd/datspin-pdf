@@ -1,0 +1,5 @@
+# cargo-about: as packaging/about.toml, and the license of NDLOCR-Lite, after which this part is made (scripts/ocr.sh)
+targets = ["x86_64-pc-windows-gnu", "x86_64-unknown-linux-gnu"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+accepted = ["CC-BY-4.0", "MIT", "IJG", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "Unicode-3.0", "MPL-2.0", "CC0-1.0", "0BSD", "BSL-1.0", "Unlicense", "MIT-0"]

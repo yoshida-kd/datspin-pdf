@@ -1,0 +1,19 @@
+{
+ "addons": {
+  "datspin-pdf@yoshida-kd.github.io": {
+   "updates": [
+    {
+     "version": "0.0.0",
+     "update_link": "https://github.com/yoshida-kd/datspin-pdf/releases/download/v0.0.0/datspin-pdf-zotero.xpi",
+     "update_hash": "sha256:d088260b44fc9d1db1294799683d72b1d6b997e5bdb39d7c9e6ef172ad8e40ea",
+     "applications": {
+      "zotero": {
+       "strict_min_version": "8.0",
+       "strict_max_version": "11.*"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

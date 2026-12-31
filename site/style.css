@@ -1,0 +1,17 @@
+/* Nothing is loaded from elsewhere: a visit is told to nobody. */
+:root{--accent:#c40000;--bg:#fff;--alt:#f6f8fa;--text:#1f2328;--muted:#57606a;--line:#d0d7de;--on:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--accent:#ff8f85;--bg:#0d1117;--alt:#151b23;--text:#e6edf3;--muted:#9198a1;--line:#30363d;--on:#0d1117}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans CJK JP","Yu Gothic UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+nav{text-align:right;font-size:15px}
+h1{font-size:34px;margin:.4em 0 .1em;display:flex;align-items:center;gap:14px}h1 img{width:52px;height:52px}
+h2{font-size:22px;margin:2em 0 .5em}
+p{margin:.6em 0}a{color:var(--accent)}
+.lead{font-size:19px;color:var(--muted)}
+img.wide{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:22px 0}
+.get{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;padding:9px 20px;border-radius:8px;font-weight:600}
+table{border-collapse:collapse;width:100%}td{border-top:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}td:first-child{font-weight:600;white-space:nowrap}
+.note{background:var(--alt);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:15.5px}
+code{background:var(--alt);padding:.1em .35em;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:560px){td{display:block;border:0;padding:0 0 4px}td:first-child{border-top:1px solid var(--line);padding-top:10px}}

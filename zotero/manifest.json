@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Datspin PDF",
+  "version": "0.0.0",
+  "description": "Keeps the PDF as it came and a copy with your marks apart, and opens the copy in Datspin PDF",
+  "author": "yoshida-kd",
+  "icons": { "32": "icon.png" },
+  "applications": {
+    "zotero": {
+      "id": "datspin-pdf@yoshida-kd.github.io",
+      "update_url": "https://yoshida-kd.github.io/datspin-pdf/zotero-updates.json",
+      "strict_min_version": "8.0",
+      "strict_max_version": "11.*"
+    }
+  }
+}

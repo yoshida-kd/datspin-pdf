@@ -1,0 +1,65 @@
+# The same program as a library for Android (scripts/android.sh builds it). What the system does otherwise there is in shims/,
+# under the names of the crates it stands for, so that src/ stays as it is.
+[package]
+name = "datspin-pdf-android"
+version = "0.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[lib]
+name = "datspin_pdf"
+path = "../src/main.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+ab_glyph = "0.2"
+arboard = { path = "shims/arboard" }
+droid = { path = "droid" }
+flate2 = "1"
+jpeg-encoder = "0.6"
+libloading = "0.8"
+lopdf = { version = "0.48", default-features = false }
+memmap2 = "0.9"
+opener = { path = "shims/opener" }
+png = "0.18"
+datspin-paint = { path = "../paint" }
+rfd = { path = "shims/rfd" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+softbuffer = { path = "shims/softbuffer" }
+tiny-skia = { version = "0.11", default-features = false, features = ["std"] }
+ttf-parser = "0.25"
+unicode-normalization = "0.1"
+winit = { version = "0.30", default-features = false, features = ["android-native-activity", "rwh_06"] }
+zune-jpeg = "0.5"
+
+[profile.release]
+strip = true
+lto = "fat"
+opt-level = 2         # 3: LLVM fails on the Windows build (2026-12-24); see .cargo/config.toml
+codegen-units = 1
+panic = "abort"
+
+# not in the way of the first page, of scrolling or of the pen: small rather than fast
+[profile.release.package]
+lopdf.opt-level = "s"
+serde_json.opt-level = "s"
+png.opt-level = "s"
+datspin-paint.opt-level = 2
+tiny-skia.opt-level = 2
+tiny-skia-path.opt-level = 2
+nom.opt-level = "s"
+zune-jpeg.opt-level = "s"
+jpeg-encoder.opt-level = "s"
+ab_glyph.opt-level = "s"
+ab_glyph_rasterizer.opt-level = "s"
+owned_ttf_parser.opt-level = "s"
+unicode-normalization.opt-level = "s"
+sha2.opt-level = "s"
+aes.opt-level = "s"
+brotli-decompressor.opt-level = "s"
+serde_core.opt-level = "s"
+weezl.opt-level = "s"

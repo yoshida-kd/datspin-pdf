@@ -1,0 +1,27 @@
+name: tests
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  test:
+    if: github.repository == 'yoshida-kd/datspin-pdf'
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest, macos-latest] } }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash scripts/fetch-pdfium.sh
+      - run: cargo test --release --workspace
+      - run: cargo test --release --manifest-path scan/Cargo.toml
+      # on a Mac there is a screen: the app is started for real, and a picture of its window kept
+      - if: runner.os == 'macOS'
+        run: |
+          cargo build --release
+          printf 'wait 3000\nsay\nshot %s/window.ppm\nwait 1500\nquit\n' "$PWD" > steps
+          DATSPIN_PDFIUM=$PWD/third_party/pdfium/libpdfium.dylib DATSPIN_TEST="$(cat steps)" target/release/datspin-pdf "$PWD/tests/data/page.pdf" | tee said
+          grep '^page 1 of' said
+          test -s window.ppm
+      - if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v6
+        with: { name: mac-window, path: 'window.*' }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.yoshida_kd.datspin" android:versionCode="1" android:versionName="0.1.0">
+  <!-- 34: from 35 on the system draws its bars over the window -->
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <application android:label="Datspin PDF" android:icon="@drawable/icon" android:hasCode="true" android:allowBackup="false" android:extractNativeLibs="false"
+      android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar.Fullscreen">
+    <activity android:name=".Main" android:exported="true" android:launchMode="singleTask"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|density|uiMode|locale|layoutDirection|fontScale">
+      <meta-data android:name="android.app.lib_name" android:value="datspin_pdf"/>
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="content"/><data android:mimeType="application/pdf"/></intent-filter>
+    </activity>
+  </application>
+</manifest>
