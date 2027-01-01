@@ -21,7 +21,7 @@ const [have, os, lang] = location.hash.slice(1).split("-");
 const ja = (lang || navigator.language).startsWith("ja"), n = v => v.split(".").map(Number), t = (a, b) => ja ? a : b;
 const known = /^\d+\.\d+\.\d+$/.test(have || ""), a = known ? n(have) : [0, 0, 0], b = n(last);
 const i = [0, 1, 2].find(i => a[i] !== b[i]), old = !known || (i !== undefined && a[i] < b[i]);
-const id = x => document.getElementById(x), file = { windows: "datspin-pdf-setup.exe", linux: "datspin-pdf-amd64.deb", macos: "datspin-pdf-mac.zip" }[os];
+const id = x => document.getElementById(x), file = { windows: "datspin-pdf-setup.exe", linux: "datspin-pdf-amd64.deb", macos: "datspin-pdf-mac.zip", android: "datspin-pdf-android.apk" }[os];
 document.documentElement.lang = t("ja", "en");
 id("say").textContent = !known ? t("最新の版は " + last + " です。", "The latest version is " + last + ".") : old ? t("新しい版 " + last + " があります（お使いの版は " + have + "）。", "Version " + last + " is out (you have " + have + ").") : t("お使いの " + have + " は最新です。", "You have the latest version, " + have + ".");
 id("how").textContent = !old ? "" : os === "store" ? t("Microsoft Store の版は、Store が自動で新しくします。すぐに入れるには、Store の「ライブラリ」から更新してください。", "Microsoft Store brings it by itself. To have it now: Library in the Store app.") : os === "macos" ? t("ダウンロードして、「アプリケーション」の中のものと入れ替えてください。設定と書き込みは残ります。", "Download it and put it in Applications in place of the old one. Settings and marks stay.") : t("ダウンロードして、そのまま上から入れてください。設定と書き込みは残ります。", "Download it and install it over the old one. Settings and marks stay.");

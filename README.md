@@ -19,7 +19,7 @@ It never goes on the network. "Look for a new version" opens a page in your brow
 
 | | |
 |---|---|
-| **Datspin PDF** | the app: Windows 10 and 11, Ubuntu 24.04 and later; macOS 13 and later as a trial |
+| **Datspin PDF** | the app: Windows 10 and 11, Ubuntu 24.04 and later; macOS 13 and later and Android 10 and later as trials |
 | **[Datspin PDF Viewer](vscode/README.md)** | an extension of VS Code that shows PDFs, and nothing else |
 | **[datspin-scan](docs/datspin-scan.md)** | a command that makes scanned books easier to read, and gives the words of a PDF; for other programs, too. It comes with the app |
 
@@ -28,7 +28,7 @@ It never goes on the network. "Look for a new version" opens a page in your brow
 ## Building
 
 Rust, then `bash scripts/fetch-pdfium.sh`, `cargo test`, `cargo build --release`. To start it from the build folder:
-`DATSPIN_PDFIUM=third_party/pdfium/libpdfium.so target/release/datspin-pdf FILE.pdf`. The installers are made on Linux: `scripts/bundle.sh`, `scripts/mac.sh`.
+`DATSPIN_PDFIUM=third_party/pdfium/libpdfium.so target/release/datspin-pdf FILE.pdf`. The installers are made on Linux: `scripts/bundle.sh`, `scripts/mac.sh`, `scripts/android.sh`.
 
 ## Licence
 

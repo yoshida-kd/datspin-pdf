@@ -19,7 +19,7 @@
 
 | | |
 |---|---|
-| **Datspin PDF** | アプリ本体。Windows 10・11、Ubuntu 24.04 以降。macOS 13 以降は試験版 |
+| **Datspin PDF** | アプリ本体。Windows 10・11、Ubuntu 24.04 以降。macOS 13 以降と Android 10 以降は試験版 |
 | **[Datspin PDF Viewer](vscode/README.ja.md)** | VS Code で PDF を見るだけの拡張機能 |
 | **[datspin-scan](docs/datspin-scan.md)** | スキャンした本を読みやすくし、PDF の文字を取り出すコマンド。ほかのプログラムからも使えます。アプリに付いています |
 
@@ -28,7 +28,7 @@
 ## 作り方
 
 Rust を入れて、`bash scripts/fetch-pdfium.sh`、`cargo test`、`cargo build --release`。組んだ場所でそのまま動かすには
-`DATSPIN_PDFIUM=third_party/pdfium/libpdfium.so target/release/datspin-pdf ファイル.pdf`。配布用のファイルは Linux で作ります（`scripts/bundle.sh`、`scripts/mac.sh`）。
+`DATSPIN_PDFIUM=third_party/pdfium/libpdfium.so target/release/datspin-pdf ファイル.pdf`。配布用のファイルは Linux で作ります（`scripts/bundle.sh`、`scripts/mac.sh`、`scripts/android.sh`）。
 
 ## ライセンス
 

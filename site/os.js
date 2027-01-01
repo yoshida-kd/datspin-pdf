@@ -2,14 +2,16 @@
 // Without this script the button leads to the list.
 (function () {
   var u = navigator.userAgent, ja = document.documentElement.lang === "ja", touch = navigator.maxTouchPoints > 1;
-  var phone = /Android|iPhone|iPad|iPod/.test(u) || /Macintosh/.test(u) && touch;
-  var os = phone ? "" : /Windows/.test(u) ? "windows" : /Macintosh/.test(u) ? "macos" : /Linux|X11/.test(u) && !/CrOS/.test(u) ? "linux" : "";
+  var phone = /iPhone|iPad|iPod/.test(u) || /Macintosh/.test(u) && touch;
+  // a tablet with Android often says it is a computer with Linux
+  var android = /Android/.test(u) || /Linux|X11/.test(u) && !/CrOS/.test(u) && matchMedia("(pointer: coarse)").matches;
+  var os = phone ? "" : android ? "android" : /Windows/.test(u) ? "windows" : /Macintosh/.test(u) ? "macos" : /Linux|X11/.test(u) && !/CrOS/.test(u) ? "linux" : "";
   var b = document.getElementById("get"), n = document.getElementById("get-note");
-  var names = { windows: "Windows", linux: "Ubuntu", macos: ja ? "macOS（試験版）" : "macOS (a trial)" };
+  var names = { windows: "Windows", linux: "Ubuntu", macos: ja ? "macOS（試験版）" : "macOS (a trial)", android: ja ? "Android（試験版）" : "Android (a trial)" };
   function file(o) { return document.getElementById("get-" + o).querySelector("a").href; }
   if (phone) {
     // nothing to install here: the page goes to the computer
-    n.textContent = ja ? "Windows・Ubuntu・Mac 用のアプリです。パソコンで開いてください。" : "The app is for Windows, Ubuntu and Mac. Open this page on a computer.";
+    n.textContent = ja ? "Windows・Ubuntu・Mac・Android 用のアプリです。パソコンなどで開いてください。" : "The app is for Windows, Ubuntu, Mac and Android. Open this page on a computer.";
     if (navigator.share) {
       b.textContent = ja ? "パソコンに送る" : "Send to my computer";
       b.addEventListener("click", function (e) { e.preventDefault(); navigator.share({ title: "Datspin PDF", url: location.href.split("#")[0] }).catch(function () {}); });
@@ -18,7 +20,7 @@
   }
   if (!os) return;
   b.href = file(os);
-  b.textContent = ja ? { windows: "Windows 版をダウンロード", macos: "Mac 版をダウンロード（試験版）", linux: "Ubuntu 版をダウンロード" }[os] : { windows: "Download for Windows", macos: "Download for Mac (a trial)", linux: "Download for Ubuntu" }[os];
+  b.textContent = ja ? { windows: "Windows 版をダウンロード", macos: "Mac 版をダウンロード（試験版）", linux: "Ubuntu 版をダウンロード", android: "Android 版をダウンロード（試験版）" }[os] : { windows: "Download for Windows", macos: "Download for Mac (a trial)", linux: "Download for Ubuntu", android: "Download for Android (a trial)" }[os];
   var p = document.getElementById("get-" + os).querySelector("p"), l = document.createElement("span");
   if (p) n.innerHTML = p.innerHTML;
   l.className = "others";
